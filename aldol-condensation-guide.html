@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2c">
+  <title>Aldol &amp; Condensation Reactions | Dr Robert Craig</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172436;
+      --muted: #64748b;
+      --paper: #f5f7fb;
+      --card: #fff;
+      --line: #e3e9f1;
+      --navy: #101b2c;
+      --blue: #2563eb;
+      --blue-soft: #eaf1ff;
+      --teal: #0f766e;
+      --teal-soft: #e6f7f3;
+      --amber: #a45b06;
+      --amber-soft: #fff4df;
+      --rose: #a93652;
+      --rose-soft: #fff0f2;
+      --radius: 18px;
+      --shadow: 0 16px 40px rgba(20, 38, 63, .08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.65 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    button, select { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+    .shell { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+    .masthead {
+      color: #fff;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(45, 212, 191, .2), transparent 25rem),
+        linear-gradient(125deg, #101b2c, #1a3150 72%, #174e59);
+      padding: 22px 0 56px;
+      overflow: hidden;
+    }
+    .topline { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: .9rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+    .brand-mark {
+      display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px;
+      color: #082d39; background: #5eead4; font-weight: 900; font-size: 1.1rem;
+    }
+    .top-meta { color: #cbd5e1; font-size: .88rem; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr); gap: 45px; align-items: center; padding-top: 54px; }
+    .eyebrow { color: #5eead4; font-size: .82rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 10px 0 15px; max-width: 720px; font-size: clamp(2.5rem, 5vw, 4.55rem); line-height: 1.05; letter-spacing: -.055em; }
+    .hero-copy { max-width: 680px; color: #d3deeb; font-size: 1.1rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 11px;
+      padding: 11px 16px; background: var(--blue); color: #fff; font-weight: 750; text-decoration: none; transition: transform .18s, filter .18s;
+    }
+    .button:hover { transform: translateY(-2px); filter: brightness(1.05); }
+    .button.ghost { border: 1px solid rgba(255,255,255,.32); background: rgba(255,255,255,.08); }
+    .hero-art {
+      min-height: 250px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.15);
+      border-radius: 28px; background: rgba(255,255,255,.055); backdrop-filter: blur(8px); padding: 22px;
+    }
+    .hero-art svg { width: 100%; max-width: 430px; height: auto; overflow: visible; }
+    .hero-art .chem { fill: #f8fafc; font: 700 18px ui-sans-serif, system-ui; }
+    .hero-art .small { fill: #9fb3c9; font: 600 12px ui-sans-serif, system-ui; }
+    .hero-art .bond { stroke: #b7c8db; stroke-width: 2; }
+    .hero-art .accent-bond { stroke: #5eead4; stroke-width: 3; }
+    .hero-art .arrow { stroke: #5eead4; stroke-width: 2; }
+    .hero-art .highlight { fill: #5eead4; font: 700 16px ui-sans-serif, system-ui; }
+
+    .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; align-items: start; margin-top: -26px; }
+    .side-nav {
+      position: sticky; top: 20px; padding: 13px; border: 1px solid var(--line); border-radius: 16px;
+      background: rgba(255,255,255,.93); box-shadow: var(--shadow);
+    }
+    .side-nav p { margin: 4px 10px 8px; color: var(--muted); font-size: .74rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .nav-link {
+      display: block; padding: 9px 10px; border-radius: 9px; color: #526174; font-size: .9rem; font-weight: 650; text-decoration: none;
+    }
+    .nav-link:hover, .nav-link.active { background: var(--blue-soft); color: #184db4; }
+    main { min-width: 0; padding: 0 0 60px; }
+    section { scroll-margin-top: 22px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin: 34px 0 15px; }
+    .section-heading h2 { margin: 0; font-size: clamp(1.5rem, 2.4vw, 2.05rem); line-height: 1.18; letter-spacing: -.035em; }
+    .section-heading p { max-width: 520px; margin: 6px 0 0; color: var(--muted); }
+    .kicker { color: var(--blue); font-size: .76rem; font-weight: 850; letter-spacing: .13em; text-transform: uppercase; }
+    .card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); box-shadow: 0 5px 18px rgba(20,38,63,.035); }
+    .overview-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 16px; }
+    .overview-card { padding: 22px; }
+    .overview-card h3 { margin: 0 0 7px; font-size: 1.04rem; }
+    .overview-card p { margin: 0; color: #516174; }
+    .reaction-card { padding: 21px; }
+    .reaction-card h3 { margin: 0 0 14px; font-size: 1rem; }
+    .reaction-flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1.15fr; align-items: center; gap: 10px; text-align: center; }
+    .molecule { min-height: 75px; display: grid; place-items: center; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: #fbfcfe; font-weight: 760; }
+    .molecule span { display: block; color: var(--muted); font-size: .75rem; font-weight: 550; }
+    .flow-arrow { color: var(--blue); font-size: 1.45rem; font-weight: 850; }
+    .equation-note { margin: 14px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--teal-soft); color: #135c55; font-size: .88rem; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+    .stat { padding: 13px; border-radius: 12px; background: #f5f8fc; }
+    .stat strong { display: block; color: #1d4ed8; font-size: 1.3rem; line-height: 1.25; }
+    .stat span { color: var(--muted); font-size: .78rem; }
+
+    .mechanism-card { padding: 22px; }
+    .switcher { display: inline-flex; gap: 5px; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: #f7f9fc; }
+    .switcher button { border: 0; border-radius: 9px; padding: 8px 13px; background: transparent; color: #5b6878; font-weight: 750; }
+    .switcher button[aria-pressed="true"] { background: var(--navy); color: #fff; box-shadow: 0 2px 6px #101b2c2e; }
+    .mechanism-intro { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 16px; }
+    .mechanism-intro p { margin: 0; color: var(--muted); }
+    .mechanism-stage { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .step-visual { min-height: 230px; display: grid; place-items: center; padding: 20px; border: 1px solid #dfe8f3; border-radius: 15px; background: linear-gradient(145deg, #f8fbff, #f2f7fc); }
+    .step-visual svg { width: 100%; max-width: 430px; height: auto; }
+    .step-visual text { font-family: ui-sans-serif, system-ui; }
+    .step-visual .chem-line { stroke: #213449; stroke-width: 2.4; stroke-linecap: round; }
+    .step-visual .chem-txt { fill: #213449; font-size: 17px; font-weight: 750; }
+    .step-visual .chem-label { fill: #64748b; font-size: 13px; }
+    .step-visual .chem-accent { fill: #0f766e; font-size: 17px; font-weight: 800; }
+    .step-copy { display: flex; flex-direction: column; justify-content: center; padding: 10px 8px; }
+    .step-count { color: var(--blue); font-size: .77rem; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+    .step-copy h3 { margin: 5px 0 8px; font-size: 1.35rem; letter-spacing: -.025em; }
+    .step-copy p { margin: 0; color: #526174; }
+    .step-tip { margin-top: 13px; padding: 11px 13px; border-left: 3px solid var(--teal); border-radius: 0 9px 9px 0; background: var(--teal-soft); color: #165e55; font-size: .88rem; }
+    .step-controls { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; padding-top: 13px; border-top: 1px solid var(--line); }
+    .step-controls button { border: 1px solid var(--line); border-radius: 9px; padding: 8px 12px; background: #fff; color: var(--ink); font-weight: 700; }
+    .step-controls button:disabled { opacity: .4; cursor: not-allowed; }
+    .dots { display: flex; gap: 7px; }
+    .dots button { width: 9px; height: 9px; min-width: 9px; padding: 0; border: 0; border-radius: 50%; background: #cbd5e1; }
+    .dots button[aria-current="step"] { background: var(--blue); transform: scale(1.2); }
+
+    .types-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .type-card { overflow: hidden; }
+    .type-top { display: flex; justify-content: space-between; align-items: start; gap: 12px; padding: 18px 19px 8px; }
+    .type-top h3 { margin: 0; font-size: 1.08rem; }
+    .tag { padding: 4px 8px; border-radius: 999px; background: var(--blue-soft); color: #1e50ae; font-size: .69rem; font-weight: 800; white-space: nowrap; }
+    .type-card > p { margin: 0; padding: 0 19px 15px; color: #566578; font-size: .92rem; }
+    .type-example { margin: 0 18px 18px; padding: 12px; border-radius: 11px; background: #f7f9fc; color: #34445a; font-size: .85rem; }
+    .type-example strong { display: block; margin-bottom: 2px; color: #1b2b40; font-size: .76rem; letter-spacing: .06em; text-transform: uppercase; }
+    .type-card.cannizzaro .tag { background: var(--amber-soft); color: var(--amber); }
+    .type-card.dieckmann .tag { background: var(--teal-soft); color: var(--teal); }
+    .type-card.crossed .tag { background: var(--rose-soft); color: var(--rose); }
+    .compare { margin-top: 15px; padding: 17px; }
+    .compare h3 { margin: 0 0 9px; font-size: 1rem; }
+    .compare-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .compare-cell { padding: 11px; border-radius: 10px; background: #f7f9fc; font-size: .84rem; }
+    .compare-cell strong { display: block; color: var(--blue); }
+
+    .checkpoint { display: grid; grid-template-columns: .75fr 1.25fr; gap: 16px; }
+    .checkpoint-intro { padding: 22px; color: #e4ecf7; background: linear-gradient(145deg, #14253c, #204568); }
+    .checkpoint-intro h3 { margin: 0 0 9px; color: white; font-size: 1.3rem; }
+    .checkpoint-intro p { margin: 0; color: #c1d0e2; }
+    .score-pill { display: inline-block; margin-top: 22px; padding: 7px 11px; border-radius: 999px; background: #ffffff19; color: #5eead4; font-weight: 800; }
+    .quiz { padding: 18px 20px; }
+    .question { padding: 13px 0; border-bottom: 1px solid var(--line); }
+    .question:last-of-type { border: 0; }
+    .question p { margin: 0 0 8px; font-weight: 750; }
+    .answers { display: grid; gap: 6px; }
+    .answers label { display: flex; align-items: start; gap: 8px; padding: 6px 8px; border-radius: 8px; color: #536276; font-size: .9rem; cursor: pointer; }
+    .answers label:hover { background: #f4f7fb; }
+    .answers input { margin-top: 5px; accent-color: var(--blue); }
+    .quiz-feedback { min-height: 25px; padding-top: 4px; color: var(--muted); font-size: .85rem; }
+    .quiz-feedback.good { color: var(--teal); }
+    .quiz-feedback.bad { color: var(--rose); }
+    .quiz-actions { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+    .reset-btn { border: 0; background: transparent; color: var(--muted); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+    .takeaways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .takeaway { padding: 17px; }
+    .takeaway .num { display: grid; place-items: center; width: 32px; height: 32px; margin-bottom: 11px; border-radius: 10px; background: var(--blue-soft); color: var(--blue); font-weight: 850; }
+    .takeaway h3 { margin: 0 0 4px; font-size: .96rem; }
+    .takeaway p { margin: 0; color: var(--muted); font-size: .86rem; }
+    .safety-note { margin-top: 15px; padding: 13px 15px; border: 1px solid #f3d9a8; border-radius: 12px; background: var(--amber-soft); color: #7a4c10; font-size: .88rem; }
+    footer { margin-top: 35px; padding: 25px 0; color: #d5e0ed; background: var(--navy); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 22px; }
+    .footer-name { color: #fff; font-weight: 800; }
+    .footer-contact { display: flex; flex-wrap: wrap; gap: 8px 20px; color: #d5e0ed; font-size: .9rem; }
+    .footer-contact a { color: #5eead4; text-decoration: none; }
+    .footer-contact a:hover { text-decoration: underline; }
+    .footer-note { margin: 8px 0 0; color: #91a4ba; font-size: .76rem; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    :focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; gap: 25px; padding-top: 35px; }
+      .hero-art { min-height: 190px; }
+      .layout { grid-template-columns: 1fr; }
+      .side-nav { position: static; display: flex; overflow-x: auto; gap: 4px; align-items: center; padding: 8px; white-space: nowrap; }
+      .side-nav p { display: none; }
+      .nav-link { flex: 0 0 auto; }
+      .overview-grid, .checkpoint { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .shell { padding: 0 16px; }
+      .masthead { padding-bottom: 42px; }
+      .top-meta { display: none; }
+      .hero-art { min-height: 155px; padding: 8px; }
+      .overview-grid, .mechanism-stage, .types-grid { grid-template-columns: 1fr; }
+      .mechanism-intro { align-items: start; flex-direction: column; }
+      .step-visual { min-height: 185px; }
+      .section-heading { display: block; }
+      .reaction-flow { grid-template-columns: 1fr auto 1fr; }
+      .reaction-flow .molecule:last-child { grid-column: 1 / -1; }
+      .reaction-flow .flow-arrow:nth-of-type(4) { display: none; }
+      .stats, .compare-grid, .takeaways { grid-template-columns: 1fr; }
+      .footer-inner { align-items: start; flex-direction: column; }
+      .footer-contact { display: grid; gap: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell">
+      <div class="topline">
+        <div class="brand"><span class="brand-mark" aria-hidden="true">C=C</span> Organic Chemistry · Chapter 12</div>
+        <div class="top-meta">Concept guide · Interactive mechanisms · Knowledge check</div>
+      </div>
+      <div class="hero">
+        <div>
+          <div class="eyebrow">Build a bond. Follow the electrons.</div>
+          <h1>Aldol &amp; Condensation Reactions</h1>
+          <p class="hero-copy">Explore how carbonyl compounds form new carbon–carbon bonds, how aldol addition becomes condensation, and how related reactions are recognized.</p>
+          <div class="hero-actions">
+            <a class="button" href="#mechanism">Explore the mechanism <span aria-hidden="true">↓</span></a>
+            <a class="button ghost" href="#checkpoint">Try the knowledge check</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Original schematic of an aldol condensation">
+          <svg viewBox="0 0 430 185" role="img" aria-labelledby="scheme-title scheme-desc">
+            <title id="scheme-title">Aldol condensation overview</title>
+            <desc id="scheme-desc">An enolate and a carbonyl compound form a beta-hydroxy carbonyl, which can lose water to make a conjugated enone.</desc>
+            <text class="chem" x="14" y="71">R–CO–CH₂</text>
+            <text class="small" x="31" y="96">enol / enolate</text>
+            <text class="chem" x="151" y="71">+</text>
+            <text class="chem" x="180" y="71">R′–C(=O)–R″</text>
+            <line class="arrow" x1="140" y1="111" x2="286" y2="111"/>
+            <polygon points="286,106 298,111 286,116" fill="#5eead4"/>
+            <text class="small" x="188" y="101">C–C bond formation</text>
+            <text class="highlight" x="306" y="61">β-hydroxy</text>
+            <text class="chem" x="306" y="83">carbonyl</text>
+            <text class="small" x="308" y="103">aldol addition</text>
+            <line class="accent-bond" x1="307" y1="131" x2="405" y2="131"/>
+            <text class="small" x="305" y="153">− H₂O → conjugated product</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell layout">
+    <nav class="side-nav" aria-label="Page sections">
+      <p>On this page</p>
+      <a class="nav-link active" href="#overview">Core idea</a>
+      <a class="nav-link" href="#mechanism">Mechanism explorer</a>
+      <a class="nav-link" href="#reaction-types">Reaction families</a>
+      <a class="nav-link" href="#checkpoint">Knowledge check</a>
+      <a class="nav-link" href="#takeaways">Takeaways</a>
+    </nav>
+
+    <main>
+      <section id="overview">
+        <div class="section-heading">
+          <div><div class="kicker">01 · Big picture</div><h2>What makes it an aldol?</h2></div>
+          <p>An enol or enolate acts as a carbon nucleophile and adds to another carbonyl carbon.</p>
+        </div>
+        <div class="overview-grid">
+          <article class="card overview-card">
+            <h3>One reaction, two useful stopping points</h3>
+            <p>The initial carbon–carbon bond-forming step gives a <strong>β-hydroxy carbonyl</strong> (the aldol addition product). Under suitable conditions, that intermediate can eliminate water to give an <strong>α,β-unsaturated carbonyl</strong>. The dehydration step is what makes “condensation” a useful name for the overall sequence.</p>
+            <div class="stats" aria-label="Key distinctions">
+              <div class="stat"><strong>α</strong><span>Carbon next to C=O</span></div>
+              <div class="stat"><strong>β</strong><span>Next carbon along</span></div>
+              <div class="stat"><strong>C–C</strong><span>New bond formed</span></div>
+            </div>
+          </article>
+          <article class="card reaction-card">
+            <h3>Reaction map</h3>
+            <div class="reaction-flow" aria-label="Enolate plus carbonyl gives beta-hydroxy carbonyl and then an alpha beta unsaturated carbonyl">
+              <div class="molecule">Enol /<br>enolate<span>nucleophile</span></div>
+              <div class="flow-arrow" aria-hidden="true">+</div>
+              <div class="molecule">C=O<span>electrophile</span></div>
+              <div class="flow-arrow" aria-hidden="true">→</div>
+              <div class="molecule">β-hydroxy C=O<span>− H₂O → α,β-unsaturated C=O</span></div>
+            </div>
+            <p class="equation-note"><strong>Recognition cue:</strong> identify the enolizable partner, locate the new C–C bond, then check whether dehydration follows.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="mechanism">
+        <div class="section-heading">
+          <div><div class="kicker">02 · Guided walkthrough</div><h2>Mechanism explorer</h2></div>
+          <p>Switch conditions, then step through the key electron-flow events.</p>
+        </div>
+        <article class="card mechanism-card">
+          <div class="mechanism-intro">
+            <p id="pathway-description">Base conditions generate an enolate, which adds to a carbonyl electrophile.</p>
+            <div class="switcher" role="group" aria-label="Choose aldol mechanism conditions">
+              <button type="button" class="path-button" data-path="base" aria-pressed="true">Base-catalyzed</button>
+              <button type="button" class="path-button" data-path="acid" aria-pressed="false">Acid-catalyzed</button>
+            </div>
+          </div>
+          <div class="mechanism-stage" aria-live="polite">
+            <div class="step-visual" id="step-visual"></div>
+            <div class="step-copy">
+              <div class="step-count" id="step-count">Step 1 of 5</div>
+              <h3 id="step-title">Form the enolate</h3>
+              <p id="step-text"></p>
+              <div class="step-tip" id="step-tip"></div>
+            </div>
+          </div>
+          <div class="step-controls">
+            <button type="button" id="previous-step">← Previous</button>
+            <div class="dots" id="step-dots" aria-label="Mechanism steps"></div>
+            <button type="button" id="next-step">Next →</button>
+          </div>
+        </article>
+      </section>
+
+      <section id="reaction-types">
+        <div class="section-heading">
+          <div><div class="kicker">03 · Compare and classify</div><h2>Related reaction families</h2></div>
+          <p>Look at the starting functional groups and whether the reaction happens within one molecule or between two.</p>
+        </div>
+        <div class="types-grid">
+          <article class="card type-card crossed">
+            <div class="type-top"><h3>Crossed aldol</h3><span class="tag">Two carbonyl partners</span></div>
+            <p>Two different carbonyl compounds participate. Product mixtures are less likely when one partner is deliberately chosen as the electrophile and cannot form an enolate.</p>
+            <div class="type-example"><strong>Design hint</strong>A non-enolizable aldehyde can serve as the electrophile while the other partner supplies the enolate.</div>
+          </article>
+          <article class="card type-card">
+            <div class="type-top"><h3>Claisen condensation</h3><span class="tag">Ester enolate</span></div>
+            <p>An ester enolate adds to an ester, followed by alkoxide elimination, to form a β-keto ester. The alkoxide base is typically matched to the ester’s OR group.</p>
+            <div class="type-example"><strong>Intramolecular cousin</strong>A Dieckmann condensation is an intramolecular Claisen reaction that forms a cyclic β-keto ester.</div>
+          </article>
+          <article class="card type-card cannizzaro">
+            <div class="type-top"><h3>Cannizzaro reaction</h3><span class="tag">No α-hydrogen</span></div>
+            <p>In strong base, an aldehyde without α-hydrogens undergoes disproportionation: one aldehyde molecule is oxidized while another is reduced.</p>
+            <div class="type-example"><strong>Products after workup</strong>A carboxylate (then carboxylic acid after acidification) and a primary alcohol.</div>
+          </article>
+          <article class="card type-card dieckmann">
+            <div class="type-top"><h3>Other named condensations</h3><span class="tag">Pattern recognition</span></div>
+            <p>Several named reactions use related carbonyl chemistry but differ in their partners or bond-forming sequence.</p>
+            <div class="type-example"><strong>Examples</strong>Knoevenagel: activated carbon nucleophile; Perkin: aromatic aldehyde and anhydride-derived enolate; Robinson annulation: Michael addition followed by aldol ring formation.</div>
+          </article>
+        </div>
+        <article class="card compare">
+          <h3>Quick comparison</h3>
+          <div class="compare-grid">
+            <div class="compare-cell"><strong>Aldol</strong>Enol / enolate + aldehyde or ketone → β-hydroxy carbonyl.</div>
+            <div class="compare-cell"><strong>Claisen</strong>Ester enolate + ester → β-keto ester + alkoxide.</div>
+            <div class="compare-cell"><strong>Cannizzaro</strong>Non-enolizable aldehyde + strong base → alcohol + carboxylate.</div>
+          </div>
+        </article>
+      </section>
+
+      <section id="checkpoint">
+        <div class="section-heading">
+          <div><div class="kicker">04 · Check understanding</div><h2>Quick knowledge check</h2></div>
+          <p>Choose one answer per question, then check your score.</p>
+        </div>
+        <div class="checkpoint">
+          <aside class="card checkpoint-intro">
+            <h3>Think like a mechanism</h3>
+            <p>Track the source of the nucleophile, the electrophilic carbon, and the fate of the β-hydroxy intermediate.</p>
+            <div class="score-pill" id="score-pill" aria-live="polite">Score: not checked</div>
+          </aside>
+          <form class="card quiz" id="quiz-form">
+            <div class="question" data-answer="b">
+              <p>1. What forms in the aldol addition step?</p>
+              <div class="answers">
+                <label><input type="radio" name="q1" value="a"> An ester and an alcohol</label>
+                <label><input type="radio" name="q1" value="b"> A β-hydroxy aldehyde or ketone</label>
+                <label><input type="radio" name="q1" value="c"> A carboxylate and an alkene</label>
+              </div>
+            </div>
+            <div class="question" data-answer="c">
+              <p>2. Which change turns aldol addition into aldol condensation?</p>
+              <div class="answers">
+                <label><input type="radio" name="q2" value="a"> Oxidation of the carbonyl</label>
+                <label><input type="radio" name="q2" value="b"> Loss of an alkoxide ion</label>
+                <label><input type="radio" name="q2" value="c"> Dehydration to form a C=C bond</label>
+              </div>
+            </div>
+            <div class="question" data-answer="a">
+              <p>3. What is the characteristic product pair of a Cannizzaro reaction?</p>
+              <div class="answers">
+                <label><input type="radio" name="q3" value="a"> An alcohol and a carboxylate</label>
+                <label><input type="radio" name="q3" value="b"> A β-hydroxy ketone and water</label>
+                <label><input type="radio" name="q3" value="c"> A β-keto ester and an alcohol</label>
+              </div>
+            </div>
+            <div class="question" data-answer="b">
+              <p>4. What makes a Dieckmann condensation distinct?</p>
+              <div class="answers">
+                <label><input type="radio" name="q4" value="a"> It uses an aldehyde with no α-hydrogen</label>
+                <label><input type="radio" name="q4" value="b"> It is an intramolecular Claisen condensation</label>
+                <label><input type="radio" name="q4" value="c"> It is an acid-catalyzed aldol reaction</label>
+              </div>
+            </div>
+            <div class="quiz-feedback" id="quiz-feedback" aria-live="polite">Your feedback will appear here.</div>
+            <div class="quiz-actions">
+              <button class="button" type="submit">Check answers</button>
+              <button class="reset-btn" type="reset">Clear</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section id="takeaways">
+        <div class="section-heading">
+          <div><div class="kicker">05 · Review</div><h2>Three takeaways</h2></div>
+        </div>
+        <div class="takeaways">
+          <article class="card takeaway"><div class="num">1</div><h3>Find the α-position</h3><p>An α-hydrogen is the usual entry point for forming an enol or enolate nucleophile.</p></article>
+          <article class="card takeaway"><div class="num">2</div><h3>Track the new bond</h3><p>In an aldol reaction, the enol/enolate carbon bonds to a carbonyl carbon.</p></article>
+          <article class="card takeaway"><div class="num">3</div><h3>Use the substrate clues</h3><p>Enolizability, ester groups, and intra- versus intermolecular partners help distinguish the reaction family.</p></article>
+        </div>
+        <div class="safety-note"><strong>Learning note:</strong> This page is a conceptual study aid, not a laboratory protocol. Follow your institution’s approved procedures, instructor guidance, and safety documentation for any practical work.</div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="shell footer-inner">
+      <div>
+        <div class="footer-name">Dr Robert Craig</div>
+        <p class="footer-note">Organic chemistry learning resource · Aldol and condensation reactions</p>
+      </div>
+      <div class="footer-contact">
+        <a href="mailto:dudleyrobert118662@gmail.com">dudleyrobert118662@gmail.com</a>
+        <a href="https://t.me/DrRobD" target="_blank" rel="noopener noreferrer">Telegram: @DrRobD</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const pathways = {
+      base: {
+        description: "Base conditions generate an enolate, which adds to a carbonyl electrophile.",
+        steps: [
+          {
+            title: "Form the enolate",
+            text: "A base removes an α-hydrogen from an enolizable carbonyl compound. The resulting enolate is stabilized by resonance between oxygen and the α-carbon.",
+            tip: "The α-carbon is the nucleophilic site that makes the new carbon–carbon bond.",
+            visual: "enolate"
+          },
+          {
+            title: "Add to a carbonyl",
+            text: "The carbon end of the enolate attacks the carbonyl carbon of a second molecule. The carbonyl π bond shifts onto oxygen.",
+            tip: "This is the bond-forming step: mark the new bond before moving on.",
+            visual: "addition"
+          },
+          {
+            title: "Protonate the alkoxide",
+            text: "The alkoxide takes a proton from the solvent or another proton donor, producing the β-hydroxy carbonyl (the aldol addition product).",
+            tip: "Aldol addition can stop here when dehydration is not favored.",
+            visual: "aldol"
+          },
+          {
+            title: "Make the conjugated enolate",
+            text: "Under basic conditions, removal of an α-hydrogen from the aldol product forms an enolate that can eliminate hydroxide.",
+            tip: "Formation of a conjugated product helps drive the elimination forward.",
+            visual: "dehydrate"
+          },
+          {
+            title: "Eliminate and restore the base",
+            text: "The enolate collapses to form the C=C bond while the β-hydroxy group is eliminated, giving an α,β-unsaturated carbonyl.",
+            tip: "This base-promoted dehydration is commonly described as an E1cB pathway.",
+            visual: "product"
+          }
+        ]
+      },
+      acid: {
+        description: "Acid conditions form an enol nucleophile and activate the carbonyl electrophile by protonation.",
+        steps: [
+          {
+            title: "Enolize the donor",
+            text: "Acid-catalyzed tautomerization converts an enolizable carbonyl compound into its enol. The enol has nucleophilic character at the α-carbon.",
+            tip: "Under acid, the nucleophile is the enol rather than a free enolate.",
+            visual: "enol"
+          },
+          {
+            title: "Activate the electrophile",
+            text: "Protonation of the second carbonyl oxygen makes its carbonyl carbon more electrophilic and more susceptible to attack.",
+            tip: "The electrophile and nucleophile are both prepared by proton transfers.",
+            visual: "activated"
+          },
+          {
+            title: "Form the carbon–carbon bond",
+            text: "The enol attacks the activated carbonyl carbon. After deprotonation and tautomerization, the β-hydroxy carbonyl is formed.",
+            tip: "The carbon skeleton changes at the same bond-forming position as in the base pathway.",
+            visual: "aldol"
+          },
+          {
+            title: "Protonate the β-hydroxy group",
+            text: "The hydroxyl group is protonated so it can leave as water, a much better leaving group than hydroxide.",
+            tip: "Acid catalysis makes the dehydration pathway accessible.",
+            visual: "water"
+          },
+          {
+            title: "Dehydrate to the enone",
+            text: "Loss of water followed by removal of an α-proton produces the conjugated α,β-unsaturated carbonyl and regenerates the acid catalyst.",
+            tip: "The overall outcome is condensation: a new C–C bond plus loss of water.",
+            visual: "product"
+          }
+        ]
+      }
+    };
+
+    let activePath = "base";
+    let activeStep = 0;
+    const visualMarkup = {
+      enolate: '<svg viewBox="0 0 430 150" role="img" aria-label="Base removes an alpha hydrogen to form an enolate"><text class="chem-txt" x="16" y="71">R–C(=O)–CH₂–R′</text><line class="chem-line" x1="165" y1="66" x2="225" y2="66"/><text class="chem-accent" x="242" y="71">R–C(O⁻)=CH–R′</text><text class="chem-label" x="44" y="112">carbonyl donor</text><text class="chem-label" x="265" y="112">enolate resonance forms</text><text class="chem-accent" x="168" y="33">B:⁻</text><path d="M183 40 Q190 52 185 60" fill="none" stroke="#0f766e" stroke-width="2"/></svg>',
+      addition: '<svg viewBox="0 0 430 150" role="img" aria-label="Enolate adds to a carbonyl electrophile"><text class="chem-accent" x="10" y="61">enolate</text><text class="chem-txt" x="13" y="91">R–CO–CH₂⁻</text><text class="chem-txt" x="151" y="77">+</text><text class="chem-txt" x="185" y="61">R′–C(=O)–R″</text><line class="chem-line" x1="145" y1="110" x2="280" y2="110"/><polygon points="280,105 291,110 280,115" fill="#213449"/><text class="chem-accent" x="300" y="62">new</text><text class="chem-accent" x="300" y="85">C–C bond</text><text class="chem-label" x="130" y="137">nucleophilic addition</text></svg>',
+      aldol: '<svg viewBox="0 0 430 150" role="img" aria-label="Beta-hydroxy carbonyl aldol addition product"><text class="chem-txt" x="40" y="78">R–C(=O)–CH₂–C(OH)(R′)–R″</text><text class="chem-accent" x="175" y="42">β-hydroxy carbonyl</text><line class="chem-line" x1="165" y1="50" x2="195" y2="57"/><text class="chem-label" x="105" y="115">aldol addition product</text></svg>',
+      dehydrate: '<svg viewBox="0 0 430 150" role="img" aria-label="Base removes an alpha proton before dehydration"><text class="chem-txt" x="16" y="74">R–C(=O)–CH⁻–C(OH)–R′</text><text class="chem-accent" x="166" y="37">B:⁻ removes H⁺</text><path d="M211 45 Q216 55 210 63" fill="none" stroke="#0f766e" stroke-width="2"/><text class="chem-label" x="120" y="116">conjugated enolate</text></svg>',
+      activated: '<svg viewBox="0 0 430 150" role="img" aria-label="Acid protonates a carbonyl to activate it"><text class="chem-txt" x="28" y="72">R′–C(=O)–R″</text><text class="chem-accent" x="168" y="71">+ H⁺</text><line class="chem-line" x1="229" y1="69" x2="292" y2="69"/><polygon points="292,64 303,69 292,74" fill="#213449"/><text class="chem-accent" x="315" y="72">C=OH⁺</text><text class="chem-label" x="145" y="111">more electrophilic carbonyl</text></svg>',
+      water: '<svg viewBox="0 0 430 150" role="img" aria-label="Protonation turns hydroxyl into water as a leaving group"><text class="chem-txt" x="18" y="75">R–CO–CH₂–C(OH₂⁺)–R′</text><text class="chem-accent" x="168" y="38">H₂O leaves</text><line class="chem-line" x1="180" y1="46" x2="203" y2="58"/><text class="chem-label" x="126" y="116">acid-assisted dehydration</text></svg>',
+      product: '<svg viewBox="0 0 430 150" role="img" aria-label="Conjugated alpha beta unsaturated carbonyl product"><text class="chem-txt" x="35" y="74">R–C(=O)–CH=C(R′)–R″</text><text class="chem-accent" x="135" y="38">C=C</text><line class="chem-line" x1="166" y1="46" x2="179" y2="58"/><text class="chem-label" x="128" y="116">α,β-unsaturated carbonyl</text><text class="chem-accent" x="304" y="75">+ H₂O</text></svg>'
+    };
+
+    const stepVisual = document.getElementById("step-visual");
+    const stepCount = document.getElementById("step-count");
+    const stepTitle = document.getElementById("step-title");
+    const stepText = document.getElementById("step-text");
+    const stepTip = document.getElementById("step-tip");
+    const previousButton = document.getElementById("previous-step");
+    const nextButton = document.getElementById("next-step");
+    const dots = document.getElementById("step-dots");
+
+    function renderStep() {
+      const path = pathways[activePath];
+      const step = path.steps[activeStep];
+      document.getElementById("pathway-description").textContent = path.description;
+      stepCount.textContent = `Step ${activeStep + 1} of ${path.steps.length}`;
+      stepTitle.textContent = step.title;
+      stepText.textContent = step.text;
+      stepTip.textContent = step.tip;
+      stepVisual.innerHTML = visualMarkup[step.visual];
+      previousButton.disabled = activeStep === 0;
+      nextButton.disabled = activeStep === path.steps.length - 1;
+      dots.replaceChildren(...path.steps.map((item, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.setAttribute("aria-label", `Go to step ${index + 1}: ${item.title}`);
+        if (index === activeStep) button.setAttribute("aria-current", "step");
+        button.addEventListener("click", () => { activeStep = index; renderStep(); });
+        return button;
+      }));
+    }
+
+    document.querySelectorAll(".path-button").forEach(button => {
+      button.addEventListener("click", () => {
+        activePath = button.dataset.path;
+        activeStep = 0;
+        document.querySelectorAll(".path-button").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+        renderStep();
+      });
+    });
+    previousButton.addEventListener("click", () => { if (activeStep > 0) { activeStep -= 1; renderStep(); } });
+    nextButton.addEventListener("click", () => { if (activeStep < pathways[activePath].steps.length - 1) { activeStep += 1; renderStep(); } });
+    renderStep();
+
+    const quizForm = document.getElementById("quiz-form");
+    const quizFeedback = document.getElementById("quiz-feedback");
+    const scorePill = document.getElementById("score-pill");
+    quizForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const questions = [...quizForm.querySelectorAll(".question")];
+      let score = 0;
+      let unanswered = 0;
+      questions.forEach((question, index) => {
+        const selected = question.querySelector("input:checked");
+        if (!selected) {
+          unanswered += 1;
+          question.dataset.result = "unanswered";
+        } else if (selected.value === question.dataset.answer) {
+          score += 1;
+          question.dataset.result = "correct";
+        } else {
+          question.dataset.result = "incorrect";
+        }
+      });
+      scorePill.textContent = `Score: ${score} / ${questions.length}`;
+      quizFeedback.className = `quiz-feedback ${score === questions.length ? "good" : "bad"}`;
+      quizFeedback.textContent = unanswered
+        ? `You got ${score} of ${questions.length}. Answer all questions to complete the check (${unanswered} unanswered).`
+        : score === questions.length
+          ? "Excellent—every answer is correct."
+          : `You got ${score} of ${questions.length}. Review the reaction-family clues and try again.`;
+      questions.forEach(question => {
+        const result = question.dataset.result;
+        question.style.borderRadius = "8px";
+        question.style.background = result === "correct" ? "#effaf6" : result === "incorrect" ? "#fff4f5" : "transparent";
+      });
+    });
+    quizForm.addEventListener("reset", () => {
+      window.setTimeout(() => {
+        scorePill.textContent = "Score: not checked";
+        quizFeedback.className = "quiz-feedback";
+        quizFeedback.textContent = "Your feedback will appear here.";
+        quizForm.querySelectorAll(".question").forEach(question => {
+          delete question.dataset.result;
+          question.style.background = "transparent";
+        });
+      }, 0);
+    });
+
+    const navLinks = [...document.querySelectorAll(".nav-link")];
+    const sections = navLinks.map(link => document.querySelector(link.getAttribute("href")));
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!visible) return;
+        navLinks.forEach(link => link.classList.toggle("active", link.getAttribute("href") === `#${visible.target.id}`));
+      }, { rootMargin: "-15% 0px -65% 0px", threshold: [0, .1, .4] });
+      sections.forEach(section => observer.observe(section));
+    }
+  </script>
+</body>
+</html>
