@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Synthesis of Phenacetin from Acetaminophen</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --primary: #1e3a5f;
+      --primary-light: #2b5282;
+      --accent: #0d9488;
+      --accent-soft: #ccfbf1;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --warning: #92400e;
+      --warning-soft: #fef3c7;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --radius: 12px;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #fff;
+      padding: 1.5rem 1rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .header-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      letter-spacing: -0.01em;
+    }
+
+    .author-badge {
+      font-size: 0.9rem;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .progress-wrap {
+      margin-top: 0.85rem;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      opacity: 0.92;
+      margin-bottom: 0.3rem;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #2dd4bf;
+      transition: width 0.3s ease;
+    }
+
+    nav.tabs {
+      max-width: 1000px;
+      margin: 1.25rem auto 0;
+      padding: 0 1rem;
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      flex: 1 1 160px;
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary-light);
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: var(--shadow);
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 1rem auto 2.5rem;
+      padding: 0 1rem;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    h2 {
+      margin-top: 0;
+      color: var(--primary);
+      font-size: 1.25rem;
+      border-bottom: 2px solid var(--bg);
+      padding-bottom: 0.45rem;
+    }
+
+    h3 {
+      color: var(--primary-light);
+      font-size: 1.05rem;
+      margin: 1.1rem 0 0.5rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      margin-top: 0.5rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--bg);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .question-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1rem;
+      background: #fafbfd;
+    }
+
+    .question-box p.q-title {
+      margin: 0 0 0.6rem;
+      font-weight: 600;
+    }
+
+    .options label {
+      display: block;
+      padding: 0.45rem 0.65rem;
+      margin-bottom: 0.35rem;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .options label:hover {
+      background: #eef2f7;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.55rem 1.05rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin-top: 0.4rem;
+      transition: opacity 0.2s;
+    }
+
+    .btn:hover { opacity: 0.92; }
+
+    .btn-secondary {
+      background: var(--primary);
+    }
+
+    .feedback {
+      margin-top: 0.65rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .feedback.ok {
+      display: block;
+      background: var(--accent-soft);
+      color: #115e59;
+      border: 1px solid #5eead4;
+    }
+
+    .feedback.err {
+      display: block;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fca5a5;
+    }
+
+    .feedback.info {
+      display: block;
+      background: #e0f2fe;
+      color: #075985;
+      border: 1px solid #7dd3fc;
+    }
+
+    .callout {
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      margin: 0.9rem 0;
+      font-size: 0.93rem;
+    }
+
+    .callout.warn {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-left: 4px solid #d97706;
+    }
+
+    .callout.safety {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-left: 4px solid #dc2626;
+    }
+
+    .diagram-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      margin: 1rem 0;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .diagram-caption {
+      font-style: italic;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0.5rem 0 0;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+
+    .checklist li:last-child { border-bottom: none; }
+
+    .checklist li.done {
+      background: #f0fdfa;
+      color: var(--muted);
+    }
+
+    .checklist li.done span {
+      text-decoration: line-through;
+    }
+
+    .checklist input[type="checkbox"] {
+      margin-top: 0.25rem;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    input[type="number"], textarea, select {
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 0.5rem 0.7rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    footer {
+      background: var(--primary);
+      color: #e5e7eb;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      font-size: 0.92rem;
+    }
+
+    footer a {
+      color: #5eead4;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="header-top">
+        <h1>The Synthesis of Phenacetin from Acetaminophen</h1>
+        <div class="author-badge">Author: Dr. Robert Craig, PhD</div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>Lab Completion Progress</span>
+          <span id="progress-text">0% Complete</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="prelab" role="tab" aria-selected="true">1. Pre-Lab</button>
+    <button class="tab-btn" data-tab="lesson" role="tab" aria-selected="false">2. Main Lesson &amp; Procedure</button>
+    <button class="tab-btn" data-tab="exit" role="tab" aria-selected="false">3. Exit Ticket (Post-Lab)</button>
+  </nav>
+
+  <main>
+    <!-- ==================== PRE-LAB TAB ==================== -->
+    <section id="prelab" class="tab-panel active">
+      <div class="card">
+        <h2>Pre-Lab Outline &amp; Table of Reagents</h2>
+        <p>
+          Make sure to outline a good prelab so you could perform the experiment without this handout.
+          Your table of reagents should have mass, mmol, volume used (if applicable), physical properties
+          (mp, bp, densities if applicable, etc.), and any hazards.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Reagent</th>
+                <th>Molar Mass (g/mol)</th>
+                <th>Amount Used</th>
+                <th>Moles (mmol)</th>
+                <th>Key Properties &amp; Hazards</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Acetaminophen</strong><br /><small>(Limiting Reagent)</small></td>
+                <td>151.16</td>
+                <td>500 mg (0.500 g)</td>
+                <td>3.31 mmol</td>
+                <td>Solid; mp 168–172 °C. Harmful if swallowed; irritant.</td>
+              </tr>
+              <tr>
+                <td><strong>Potassium Carbonate (K₂CO₃)</strong><br /><small>(Anhydrous Base)</small></td>
+                <td>138.21</td>
+                <td>665 mg (0.665 g)</td>
+                <td>4.81 mmol</td>
+                <td>Solid; insoluble in 2-butanone. Skin/eye irritant.</td>
+              </tr>
+              <tr>
+                <td><strong>Ethyl Iodide (CH₃CH₂I)</strong><br /><small>(Alkyl Halide)</small></td>
+                <td>155.97</td>
+                <td>0.64 mL (1.24 g)</td>
+                <td>7.95 mmol</td>
+                <td>Liquid; bp 72 °C, d = 1.936 g/mL. Flammable, toxic/irritant; handle with syringe.</td>
+              </tr>
+              <tr>
+                <td><strong>2-Butanone (MEK)</strong><br /><small>(Solvent)</small></td>
+                <td>72.11</td>
+                <td>7 mL</td>
+                <td>—</td>
+                <td>Liquid; bp 80 °C, d = 0.805 g/mL. Flammable, eye irritant.</td>
+              </tr>
+              <tr>
+                <td><strong>Phenacetin</strong><br /><small>(Product)</small></td>
+                <td>179.22</td>
+                <td><em>Calculate below</em></td>
+                <td><em>3.31 mmol max</em></td>
+                <td>Solid; mp 134–136 °C. Banned by FDA in 1983 (carcinogenic/kidney toxicity).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Interactive Pre-Lab Questions</h2>
+
+        <!-- Q1 -->
+        <div class="question-box">
+          <p class="q-title">1. What kind of solvent is used in this reaction (2-butanone / methyl ethyl ketone)?</p>
+          <div class="options">
+            <label><input type="radio" name="pq1" value="protic" /> Polar protic solvent</label>
+            <label><input type="radio" name="pq1" value="aprotic" /> Polar aprotic solvent</label>
+            <label><input type="radio" name="pq1" value="nonpolar" /> Nonpolar solvent</label>
+          </div>
+          <button class="btn" onclick="checkMCQ('pq1', 'aprotic', 'fb-pq1', 'Correct! 2-Butanone is a polar aprotic solvent. It dissolves organic reactants without hydrogen-bonding to the phenoxide nucleophile, keeping it reactive.', 'Not quite. 2-Butanone (a ketone) has a polar carbonyl group but no O–H or N–H bond, making it a polar aprotic solvent.')">Check Answer</button>
+          <div class="feedback" id="fb-pq1"></div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="question-box">
+          <p class="q-title">2. What is the role of potassium carbonate (K₂CO₃)?</p>
+          <div class="options">
+            <label><input type="radio" name="pq2" value="acid" /> Acid catalyst to protonate the carbonyl</label>
+            <label><input type="radio" name="pq2" value="base" /> Base to deprotonate the phenolic –OH group of acetaminophen</label>
+            <label><input type="radio" name="pq2" value="drying" /> Drying agent to remove water during workup</label>
+          </div>
+          <button class="btn" onclick="checkMCQ('pq2', 'base', 'fb-pq2', 'Correct! K₂CO₃ deprotonates acetaminophen’s phenolic –OH (pKa ~ 9.5) to form the nucleophilic phenoxide ion.', 'Try again. CaCl₂ is the drying agent in workup; K₂CO₃ is a base that generates the phenoxide nucleophile.')">Check Answer</button>
+          <div class="feedback" id="fb-pq2"></div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="question-box">
+          <p class="q-title">3. What is the name of the mechanism that this Williamson-ether synthesis undergoes?</p>
+          <div class="options">
+            <label><input type="radio" name="pq3" value="sn1" /> S<sub>N</sub>1</label>
+            <label><input type="radio" name="pq3" value="sn2" /> S<sub>N</sub>2</label>
+            <label><input type="radio" name="pq3" value="e1" /> E1</label>
+            <label><input type="radio" name="pq3" value="e2" /> E2</label>
+          </div>
+          <button class="btn" onclick="checkMCQ('pq3', 'sn2', 'fb-pq3', 'Correct! The phenoxide ion performs a concerted backside S<sub>N</sub>2 attack on the primary alkyl halide (ethyl iodide).', 'Try again. Williamson-ether syntheses proceed via a bimolecular nucleophilic substitution (S<sub>N</sub>2) mechanism.')">Check Answer</button>
+          <div class="feedback" id="fb-pq3"></div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="question-box">
+          <p class="q-title">4. What is the theoretical yield of phenacetin (in grams, to 2 decimal places)?</p>
+          <p style="font-size:0.9rem; color:var(--muted); margin-top:0;">
+            Starting from 500 mg acetaminophen (MW = 151.16 g/mol) and 0.64 mL ethyl iodide (d = 1.936 g/mL, MW = 155.97 g/mol).
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
+            <input type="number" step="0.01" id="yield-input" placeholder="e.g., 0.59" />
+            <span>g phenacetin</span>
+            <button class="btn" onclick="checkYield()" style="margin-top:0;">Check Yield</button>
+            <button class="btn btn-secondary" onclick="showYieldSteps()" style="margin-top:0;">Show Steps</button>
+          </div>
+          <div class="feedback" id="fb-pq4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MAIN LESSON TAB ==================== -->
+    <section id="lesson" class="tab-panel">
+      <div class="card">
+        <h2>Introduction</h2>
+        <p>
+          Acetaminophen, also known as paracetamol, and phenacetin (both shown in Figure 1) are non-opioid analgesics.
+          Acetaminophen was first synthesized in 1877, and first used in humans in 1887. It is the most widely used,
+          non-anti-inflammatory medication for mild to moderate pain relief and fever reduction.
+        </p>
+        <p>
+          Phenacetin is an analog of acetaminophen and was utilized for nearly 100 years until the FDA banned its use
+          (1983) and all products it was contained in. Although it was effective as a non-opioid analgesic, physicians
+          and the FDA had concerns with its carcinogenic properties as well as its negative effects on the kidneys.
+        </p>
+
+        <div class="diagram-box">
+          <div class="diagram-caption">Figure 1. The structures of acetaminophen and phenacetin</div>
+          <svg width="460" height="210" viewBox="0 0 460 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Structures of acetaminophen and phenacetin">
+            <!-- Acetaminophen -->
+            <g transform="translate(80,10)">
+              <!-- Amide top -->
+              <text x="27" y="42" font-size="14" font-family="Arial">H</text>
+              <line x1="38" y1="39" x2="48" y2="45" stroke="#111" stroke-width="1.8"/>
+              <text x="48" y="54" font-size="14" font-family="Arial">N</text>
+              <line x1="60" y1="45" x2="78" y2="35" stroke="#111" stroke-width="1.8"/>
+              <line x1="76" y1="36" x2="76" y2="14" stroke="#111" stroke-width="1.8"/>
+              <line x1="80" y1="36" x2="80" y2="14" stroke="#111" stroke-width="1.8"/>
+              <text x="72" y="12" font-size="14" font-family="Arial">O</text>
+              <line x1="78" y1="35" x2="100" y2="47" stroke="#111" stroke-width="1.8"/>
+              <!-- N to Ring -->
+              <line x1="53" y1="58" x2="53" y2="82" stroke="#111" stroke-width="1.8"/>
+              <!-- Benzene ring -->
+              <polygon points="53,82 81,98 81,130 53,146 25,130 25,98" fill="none" stroke="#111" stroke-width="1.8"/>
+              <line x1="53" y1="89" x2="75" y2="102" stroke="#111" stroke-width="1.5"/>
+              <line x1="75" y1="126" x2="53" y2="139" stroke="#111" stroke-width="1.5"/>
+              <line x1="31" y1="102" x2="31" y2="126" stroke="#111" stroke-width="1.5"/>
+              <!-- OH bottom -->
+              <line x1="53" y1="146" x2="53" y2="165" stroke="#111" stroke-width="1.8"/>
+              <text x="43" y="180" font-size="14" font-family="Arial">OH</text>
+              <text x="5" y="200" font-size="13" font-family="Arial" fill="#374151">acetaminophen</text>
+            </g>
+
+            <!-- Phenacetin -->
+            <g transform="translate(260,10)">
+              <!-- Amide top -->
+              <text x="27" y="42" font-size="14" font-family="Arial">H</text>
+              <line x1="38" y1="39" x2="48" y2="45" stroke="#111" stroke-width="1.8"/>
+              <text x="48" y="54" font-size="14" font-family="Arial">N</text>
+              <line x1="60" y1="45" x2="78" y2="35" stroke="#111" stroke-width="1.8"/>
+              <line x1="76" y1="36" x2="76" y2="14" stroke="#111" stroke-width="1.8"/>
+              <line x1="80" y1="36" x2="80" y2="14" stroke="#111" stroke-width="1.8"/>
+              <text x="72" y="12" font-size="14" font-family="Arial">O</text>
+              <line x1="78" y1="35" x2="100" y2="47" stroke="#111" stroke-width="1.8"/>
+              <!-- N to Ring -->
+              <line x1="53" y1="58" x2="53" y2="82" stroke="#111" stroke-width="1.8"/>
+              <!-- Benzene ring -->
+              <polygon points="53,82 81,98 81,130 53,146 25,130 25,98" fill="none" stroke="#111" stroke-width="1.8"/>
+              <line x1="53" y1="89" x2="75" y2="102" stroke="#111" stroke-width="1.5"/>
+              <line x1="75" y1="126" x2="53" y2="139" stroke="#111" stroke-width="1.5"/>
+              <line x1="31" y1="102" x2="31" y2="126" stroke="#111" stroke-width="1.5"/>
+              <!-- OCH2CH3 bottom -->
+              <line x1="53" y1="146" x2="53" y2="165" stroke="#111" stroke-width="1.8"/>
+              <text x="43" y="180" font-size="14" font-family="Arial" fill="#dc2626">OCH₂CH₃</text>
+              <text x="20" y="200" font-size="13" font-family="Arial" fill="#374151">phenacetin</text>
+            </g>
+          </svg>
+        </div>
+
+        <p>
+          The synthesis of phenacetin from acetaminophen will be accomplished via the <strong>Williamson-ether synthesis</strong>.
+          This is a reaction between an alkoxide or phenoxide with a methyl or primary alkyl halide (Scheme 1).
+          Depicted in Scheme 1 is ethoxide reacting with methyl iodide to yield the compound ethyl methyl ether.
+        </p>
+
+        <div class="diagram-box">
+          <div class="diagram-caption">Scheme 1. The synthesis of an ether via the Williamson-ether reaction.</div>
+          <svg width="460" height="90" viewBox="0 0 460 90" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Scheme 1 Williamson ether synthesis">
+            <!-- Ethoxide -->
+            <polyline points="35,45 60,30 82,43" fill="none" stroke="#111" stroke-width="2"/>
+            <text x="84" y="49" font-size="15" font-family="Arial">O</text>
+            <circle cx="101" cy="34" r="7" fill="none" stroke="#111" stroke-width="1.3"/>
+            <text x="97.5" y="39" font-size="14" font-family="Arial">−</text>
+            <text x="42" y="75" font-size="13" font-family="Arial" fill="#374151">ethoxide</text>
+
+            <!-- Arrow -->
+            <line x1="140" y1="42" x2="295" y2="42" stroke="#111" stroke-width="2"/>
+            <polygon points="295,37 306,42 295,47" fill="#111"/>
+            <text x="180" y="32" font-size="13" font-family="Arial">CH₃I, DMSO</text>
+
+            <!-- Ethyl methyl ether -->
+            <polyline points="340,45 365,30 385,42" fill="none" stroke="#111" stroke-width="2"/>
+            <text x="387" y="48" font-size="15" font-family="Arial">O</text>
+            <line x1="400" y1="42" x2="422" y2="30" stroke="#111" stroke-width="2"/>
+            <text x="330" y="75" font-size="13" font-family="Arial" fill="#374151">ethyl methyl ether</text>
+          </svg>
+        </div>
+
+        <p>
+          Scheme 2 shows the reaction that will be performed in this experiment. Acetaminophen is treated with anhydrous
+          potassium carbonate, ethyl iodide, and 2-butanone is employed as the solvent. The reaction is heated at reflux
+          for 1 hour and then put through a series of workup steps.
+        </p>
+
+        <div class="diagram-box">
+          <div class="diagram-caption">Scheme 2. Phenacetin synthesized from acetaminophen using potassium carbonate.</div>
+          <svg width="560" height="215" viewBox="0 0 560 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Scheme 2 synthesis of phenacetin">
+            <!-- Acetaminophen -->
+            <g transform="translate(20,10)">
+              <text x="27" y="42" font-size="14" font-family="Arial">H</text>
+              <line x1="38" y1="39" x2="48" y2="45" stroke="#111" stroke-width="1.8"/>
+              <text x="48" y="54" font-size="14" font-family="Arial">N</text>
+              <line x1="60" y1="45" x2="78" y2="35" stroke="#111" stroke-width="1.8"/>
+              <line x1="76" y1="36" x2="76" y2="14" stroke="#111" stroke-width="1.8"/>
+              <line x1="80" y1="36" x2="80" y2="14" stroke="#111" stroke-width="1.8"/>
+              <text x="72" y="12" font-size="14" font-family="Arial">O</text>
+              <line x1="78" y1="35" x2="100" y2="47" stroke="#111" stroke-width="1.8"/>
+              <line x1="53" y1="58" x2="53" y2="82" stroke="#111" stroke-width="1.8"/>
+              <polygon points="53,82 81,98 81,130 53,146 25,130 25,98" fill="none" stroke="#111" stroke-width="1.8"/>
+              <line x1="53" y1="89" x2="75" y2="102" stroke="#111" stroke-width="1.5"/>
+              <line x1="75" y1="126" x2="53" y2="139" stroke="#111" stroke-width="1.5"/>
+              <line x1="31" y1="102" x2="31" y2="126" stroke="#111" stroke-width="1.5"/>
+              <line x1="53" y1="146" x2="53" y2="165" stroke="#111" stroke-width="1.8"/>
+              <text x="43" y="180" font-size="14" font-family="Arial">OH</text>
+              <text x="5" y="200" font-size="13" font-family="Arial" fill="#374151">acetaminophen</text>
+            </g>
+
+            <!-- Arrow & Conditions -->
+            <g transform="translate(155,70)">
+              <text x="20" y="38" font-size="14" font-family="Arial">K₂CO₃, <tspan fill="#dc2626">CH₃CH₂</tspan>I</text>
+              <line x1="0" y1="50" x2="185" y2="50" stroke="#111" stroke-width="2"/>
+              <polygon points="185,45 196,50 185,55" fill="#111"/>
+              <!-- 2-butanone -->
+              <polyline points="20,90 40,78 60,90 80,78" fill="none" stroke="#111" stroke-width="1.6"/>
+              <line x1="38" y1="79" x2="38" y2="66" stroke="#111" stroke-width="1.5"/>
+              <line x1="42" y1="79" x2="42" y2="66" stroke="#111" stroke-width="1.5"/>
+              <text x="35" y="64" font-size="11" font-family="Arial">O</text>
+              <text x="86" y="88" font-size="13" font-family="Arial">, reflux, 1 h</text>
+            </g>
+
+            <!-- Phenacetin -->
+            <g transform="translate(385,10)">
+              <text x="27" y="42" font-size="14" font-family="Arial">H</text>
+              <line x1="38" y1="39" x2="48" y2="45" stroke="#111" stroke-width="1.8"/>
+              <text x="48" y="54" font-size="14" font-family="Arial">N</text>
+              <line x1="60" y1="45" x2="78" y2="35" stroke="#111" stroke-width="1.8"/>
+              <line x1="76" y1="36" x2="76" y2="14" stroke="#111" stroke-width="1.8"/>
+              <line x1="80" y1="36" x2="80" y2="14" stroke="#111" stroke-width="1.8"/>
+              <text x="72" y="12" font-size="14" font-family="Arial">O</text>
+              <line x1="78" y1="35" x2="100" y2="47" stroke="#111" stroke-width="1.8"/>
+              <line x1="53" y1="58" x2="53" y2="82" stroke="#111" stroke-width="1.8"/>
+              <polygon points="53,82 81,98 81,130 53,146 25,130 25,98" fill="none" stroke="#111" stroke-width="1.8"/>
+              <line x1="53" y1="89" x2="75" y2="102" stroke="#111" stroke-width="1.5"/>
+              <line x1="75" y1="126" x2="53" y2="139" stroke="#111" stroke-width="1.5"/>
+              <line x1="31" y1="102" x2="31" y2="126" stroke="#111" stroke-width="1.5"/>
+              <line x1="53" y1="146" x2="53" y2="165" stroke="#111" stroke-width="1.8"/>
+              <text x="43" y="180" font-size="14" font-family="Arial" fill="#dc2626">OCH₂CH₃</text>
+              <text x="20" y="200" font-size="13" font-family="Arial" fill="#374151">phenacetin</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Interactive Procedure Checklist (18 Steps)</h2>
+
+        <h3>Part A: The Procedure (5 Steps)</h3>
+        <ul class="checklist">
+          <li><input type="checkbox" class="lab-step" /><span><strong>1.</strong> Set hot plate to 225 ± 5 °C.</span></li>
+          <li><input type="checkbox" class="lab-step" /><span><strong>2.</strong> Add acetaminophen (500 mg), K₂CO₃ (665 mg), and 2-butanone (aka. methyl ethyl ketone, 7 mL) to a 25 mL RBF. Please note that the K₂CO₃ will not dissolve. Add ethyl iodide (0.64 mL) via syringe (provided to you in a vial by your TA) followed by the football-shaped magnetic stir bar.</span></li>
+          <li><input type="checkbox" class="lab-step" /><span><strong>3.</strong> Turn the stirrer on to low. The stir bar should be allowed to spin at a rate to sufficiently mix the heterogeneous solution.</span></li>
+          <li><input type="checkbox" class="lab-step" /><span><strong>4.</strong> Attach water-jacketed condenser and reflux for 1 hour. Do not start timing until the solution has reached reflux. Clamp the neck of the RBF, not the condenser.<br /><small>(a) Water goes in the bottom and out the top. (b) Attach a clamp holder at the end of the drain tube to keep it weighted in the drain. (c) Turn water to a trickle; if it is slowly draining, it is high enough.</small></span></li>
+          <li><input type="checkbox" class="lab-step" /><span><strong>5.</strong> After the 1 h has expired, raise your apparatus out of the aluminum block, remove block from the hot plate (<strong>USE HAND PROTECTION!</strong>), reduce heat to 50 °C, and let the RBF cool to the touch.</span></li>
+        </ul>
+
+        <div class="callout safety">
+          <strong>Safety Note:</strong> Always use hand protection when removing the hot aluminum block from the hot plate.
+        </div>
+
+        <h3>Part B: Reaction Work Up (13 Steps)</h3>
+        <ul class="checklist">
+          <li><input type="checkbox" class="lab-step" /><span><strong>1.</strong> Add 4 mL water to the RBF and allow the solid to dissolve.</span></li>
+          <li><input type="checkbox" class="lab-step" /><span><strong>2.</strong> Turn off the stirring and transfer the contents to a 25×100 mm culture tube (the X-large culture tube, or <strong>XLCT</strong>, on the common equipment bench).</span></li>
+          <li><input type="checkbox" class="lab-step" /><span><strong>3.</strong> Rinse RBF with tert-butyl methyl ether (TBME, 4 × 1 mL) and add each rinse to the tube.</span></li>
+          <li><input type="checkbox" class="lab-step" /><span><strong>4.</strong> Remove bottom (aqueous) layer and place into centrifuge tube.</span></li>
+          <li><input type="checkbox" class="lab-step" /><span><strong>5.</strong> Backwash the centrifuge tube with TBME (1 × 2.5 mL). Mix layers well with pipet, allow layers to separate, remove lower layer and place into a waste beaker. Add the organic layer to the XLCT.</span></li>
+          <li><input type="checkbox" class="lab-step" /><span><strong>6.</strong> Extract contents of XLCT with 5% NaOH (2 × 4 mL).</span></li>
+          <li><input type="checkbox" class="lab-step" /><span><strong>7.</strong> Wash with brine (1 × 5 mL).</span></li>
+          <li><input type="checkbox" class="lab-step" /><span><strong>8.</strong> Dry organic layer with CaCl₂. Let stand for 5 minutes.</span></li>
+          <li><input type="checkbox" class="lab-step" /><span><strong>9.</strong> Filter or decant off the drying agent (the latter is much easier) into a tared, 50 mL Erlenmeyer flask.</span></li>
+          <li><input type="checkbox" class="lab-step" /><span><strong>10.</strong> Evaporate off the solvent with a gentle stream of air, using the now reduced hot plate temperature to aid in evaporation.</span></li>
+          <li><input type="checkbox" class="lab-step" /><span><strong>11.</strong> Recrystallize the resulting residue from water. Gently swirl flask, keeping the flask in contact with the plate, while allowing to dissolve.</span></li>
+          <li><input type="checkbox" class="lab-step" /><span><strong>12.</strong> Isolate product, obtain an IR and NMR of your product and the starting acetaminophen.</span></li>
+          <li><input type="checkbox" class="lab-step" /><span><strong>13.</strong> Obtain a melting point of phenacetin during limited-use lab hours.</span></li>
+        </ul>
+
+        <div class="callout warn">
+          <strong>Clean-up:</strong> Place all liquid waste in the liquid waste container. Turn off heater/stirrer before leaving.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EXIT TICKET TAB ==================== -->
+    <section id="exit" class="tab-panel">
+      <div class="card">
+        <h2>Exit Ticket: Post-Lab Questions</h2>
+
+        <!-- Post Q1 -->
+        <div class="question-box">
+          <p class="q-title">1. In a Williamson-ether synthesis, why is the alkyl halide limited to methyl or primary?</p>
+          <div class="options">
+            <label><input type="radio" name="ex1" value="sn1" /> Secondary and tertiary halides are too soluble in water</label>
+            <label><input type="radio" name="ex1" value="e2" /> Steric hindrance blocks S<sub>N</sub>2 attack and favors competing E2 elimination with the strong base</label>
+            <label><input type="radio" name="ex1" value="boiling" /> Methyl and primary halides have higher boiling points</label>
+          </div>
+          <button class="btn" onclick="checkMCQ('ex1', 'e2', 'fb-ex1', 'Correct! Because alkoxides/phenoxides are strong bases, sterically hindered secondary or tertiary alkyl halides undergo E2 elimination to form alkenes rather than S<sub>N</sub>2 substitution.', 'Not quite. The key issue is steric hindrance: S<sub>N</sub>2 substitution requires an unhindered backside approach, otherwise E2 elimination dominates.')">Check Answer</button>
+          <div class="feedback" id="fb-ex1"></div>
+        </div>
+
+        <!-- Post Q2 -->
+        <div class="question-box">
+          <p class="q-title">2. What is something you would change if you were to perform this experiment again to increase your yield of product?</p>
+          <textarea id="ex2-text" placeholder="Type your reflection here (e.g., reflux time, drying/transfer care, minimizing product loss during recrystallization)..."></textarea>
+          <button class="btn" onclick="showReflection()">Save &amp; See Suggestions</button>
+          <div class="feedback" id="fb-ex2"></div>
+        </div>
+
+        <!-- Post Q3 -->
+        <div class="question-box">
+          <p class="q-title">3. Complete Mechanism Sequence: Order the steps for the synthesis of phenacetin from acetaminophen.</p>
+          <div style="display:flex; flex-direction:column; gap:0.5rem; margin-bottom:0.5rem;">
+            <label>Step 1:
+              <select id="mech1">
+                <option value="">-- Choose --</option>
+                <option value="deprot">Deprotonation of acetaminophen –OH by K₂CO₃ to form phenoxide</option>
+                <option value="sn2">S<sub>N</sub>2 attack of phenoxide on ethyl iodide</option>
+                <option value="workup">Acid/base extraction and recrystallization</option>
+              </select>
+            </label>
+            <label>Step 2:
+              <select id="mech2">
+                <option value="">-- Choose --</option>
+                <option value="deprot">Deprotonation of acetaminophen –OH by K₂CO₃ to form phenoxide</option>
+                <option value="sn2">S<sub>N</sub>2 attack of phenoxide on ethyl iodide</option>
+                <option value="workup">Acid/base extraction and recrystallization</option>
+              </select>
+            </label>
+            <label>Step 3:
+              <select id="mech3">
+                <option value="">-- Choose --</option>
+                <option value="deprot">Deprotonation of acetaminophen –OH by K₂CO₃ to form phenoxide</option>
+                <option value="sn2">S<sub>N</sub>2 attack of phenoxide on ethyl iodide</option>
+                <option value="workup">Acid/base extraction and recrystallization</option>
+              </select>
+            </label>
+          </div>
+          <button class="btn" onclick="checkMech()">Check Mechanism Order</button>
+          <div class="feedback" id="fb-ex3"></div>
+        </div>
+
+        <!-- Post Q4 -->
+        <div class="question-box">
+          <p class="q-title">4. Working backwards (retrosynthesis), how would you synthesize the compound below (butyl cyclohexyl ether) using the Williamson-ether reaction?</p>
+          <div class="diagram-box" style="margin:0.75rem 0;">
+            <svg width="260" height="100" viewBox="0 0 260 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Butyl cyclohexyl ether">
+              <!-- Cyclohexane ring -->
+              <polygon points="60,20 86,35 86,65 60,80 34,65 34,35" fill="none" stroke="#111" stroke-width="2"/>
+              <!-- Bond to O -->
+              <line x1="86" y1="35" x2="108" y2="23" stroke="#111" stroke-width="2"/>
+              <text x="110" y="28" font-size="15" font-family="Arial">O</text>
+              <!-- Butyl chain -->
+              <polyline points="124,23 145,35 168,22 191,35 214,22" fill="none" stroke="#111" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="options">
+            <label><input type="radio" name="ex4" value="A" /> <strong>Path A:</strong> Cyclohexoxide ion + 1-bromobutane (primary alkyl halide)</label>
+            <label><input type="radio" name="ex4" value="B" /> <strong>Path B:</strong> 1-Butoxide ion + bromocyclohexane (secondary alkyl halide)</label>
+          </div>
+          <button class="btn" onclick="checkMCQ('ex4', 'A', 'fb-ex4', 'Correct! Choose cyclohexoxide as the nucleophile and 1-bromobutane (a primary alkyl halide) as the electrophile so the S<sub>N</sub>2 reaction succeeds with minimal E2 elimination.', 'Not quite. Bromocyclohexane is a secondary alkyl halide, which will mostly undergo E2 elimination to cyclohexene with a strong alkoxide base.')">Check Retrosynthesis</button>
+          <div class="feedback" id="fb-ex4"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p style="margin:0 0 0.35rem;"><strong>Author:</strong> Dr. Robert Craig, PhD</p>
+    <p style="margin:0;">
+      Email: <a href="mailto:dudleyrobert118662@gmail.com">dudleyrobert118662@gmail.com</a>
+      &nbsp;|&nbsp;
+      Telegram: <a href="https://t.me/DrRobD" target="_blank" rel="noopener noreferrer">@DrRobD</a>
+    </p>
+  </footer>
+
+  <script>
+    // Tab switching
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+        tabPanels.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Progress tracking
+    const completedItems = new Set();
+    const totalTrackable = 18 + 6; // 18 checklist steps + 6 interactive questions/tasks
+
+    function updateProgress() {
+      const pct = Math.min(100, Math.round((completedItems.size / totalTrackable) * 100));
+      document.getElementById('progress-fill').style.width = pct + '%';
+      document.getElementById('progress-text').textContent = pct + '% Complete';
+    }
+
+    // Checklist listeners
+    document.querySelectorAll('.lab-step').forEach((cb, idx) => {
+      cb.addEventListener('change', () => {
+        const li = cb.closest('li');
+        if (cb.checked) {
+          li.classList.add('done');
+          completedItems.add('step-' + idx);
+        } else {
+          li.classList.remove('done');
+          completedItems.delete('step-' + idx);
+        }
+        updateProgress();
+      });
+    });
+
+    // MCQ checker
+    function checkMCQ(groupName, correctVal, fbId, okMsg, errMsg) {
+      const selected = document.querySelector('input[name="' + groupName + '"]:checked');
+      const fb = document.getElementById(fbId);
+      if (!selected) {
+        fb.className = 'feedback info';
+        fb.innerHTML = 'Please select an answer first.';
+        return;
+      }
+      if (selected.value === correctVal) {
+        fb.className = 'feedback ok';
+        fb.innerHTML = okMsg;
+        completedItems.add(groupName);
+      } else {
+        fb.className = 'feedback err';
+        fb.innerHTML = errMsg;
+      }
+      updateProgress();
+    }
+
+    // Theoretical yield checker
+    function checkYield() {
+      const val = parseFloat(document.getElementById('yield-input').value);
+      const fb = document.getElementById('fb-pq4');
+      if (isNaN(val)) {
+        fb.className = 'feedback info';
+        fb.innerHTML = 'Please enter a numeric value in grams.';
+        return;
+      }
+      if (Math.abs(val - 0.59) <= 0.02) {
+        fb.className = 'feedback ok';
+        fb.innerHTML = 'Correct! The theoretical yield is <strong>0.59 g</strong> (593 mg) of phenacetin.';
+        completedItems.add('pq4');
+      } else {
+        fb.className = 'feedback err';
+        fb.innerHTML = 'Not quite. Acetaminophen is the limiting reagent (0.500 g / 151.16 g/mol = 3.31 mmol). Click "Show Steps" to review the calculation.';
+      }
+      updateProgress();
+    }
+
+    function showYieldSteps() {
+      const fb = document.getElementById('fb-pq4');
+      fb.className = 'feedback info';
+      fb.innerHTML =
+        '<strong>Step-by-step:</strong><br>' +
+        '• Moles acetaminophen = 0.500 g ÷ 151.16 g/mol = <strong>0.00331 mol</strong> (limiting reagent)<br>' +
+        '• Moles ethyl iodide = (0.64 mL × 1.936 g/mL) ÷ 155.97 g/mol = <strong>0.00795 mol</strong> (excess)<br>' +
+        '• Theoretical yield phenacetin = 0.00331 mol × 179.22 g/mol = <strong>0.59 g (593 mg)</strong>';
+    }
+
+    // Reflection save
+    function showReflection() {
+      const text = document.getElementById('ex2-text').value.trim();
+      const fb = document.getElementById('fb-ex2');
+      fb.className = 'feedback ok';
+      fb.innerHTML = (text ? '<strong>Reflection noted!</strong> ' : '') +
+        'Common ways to improve yield include: extending reflux time slightly, ensuring the reaction is truly dry, using careful quantitative transfers/rinses with TBME, and minimizing the amount of hot water used during recrystallization.';
+      completedItems.add('ex2');
+      updateProgress();
+    }
+
+    // Mechanism order check
+    function checkMech() {
+      const m1 = document.getElementById('mech1').value;
+      const m2 = document.getElementById('mech2').value;
+      const m3 = document.getElementById('mech3').value;
+      const fb = document.getElementById('fb-ex3');
+      if (!m1 || !m2 || !m3) {
+        fb.className = 'feedback info';
+        fb.innerHTML = 'Please choose an option for all three steps.';
+        return;
+      }
+      if (m1 === 'deprot' && m2 === 'sn2' && m3 === 'workup') {
+        fb.className = 'feedback ok';
+        fb.innerHTML = 'Correct! 1) Deprotonation by K₂CO₃ → 2) S<sub>N</sub>2 attack on ethyl iodide → 3) Workup &amp; recrystallization.';
+        completedItems.add('ex3');
+      } else {
+        fb.className = 'feedback err';
+        fb.innerHTML = 'Check the order: first form the nucleophile (deprotonation), then perform the S<sub>N</sub>2 reaction, then isolate via workup.';
+      }
+      updateProgress();
+    }
+  </script>
+</body>
+</html>
